@@ -61,10 +61,31 @@ namespace ConsoleApp8
             Console.WriteLine("Number of students who passed:" + passed);
             Console.WriteLine("Highest grade:" + highest);
         }
+        static void Task3()
+        {
+            Console.WriteLine("Enter products amount");
+            int amountProduct = int.Parse(Console.ReadLine());
+            int total = 0;
+            bool isProd100 = false;
+            int min = 0;
+
+            for(int i = 0; i < amountProduct; i++)
+            {
+                Console.WriteLine("Enter the price of product #" + (i + 1) + ":");
+                int prodPrice= int.Parse(Console.ReadLine());
+                total += prodPrice;
+                if (prodPrice > 100) isProd100 = true;
+                if (i == 0 || prodPrice <min) min = prodPrice;
+            }
+            Console.WriteLine("total sum: " + total);
+            Console.WriteLine("is product more than a 100:" + isProd100);
+            Console.WriteLine("min price:" + min); 
+        }
         static void Main(string[] args)
         {
             Task1();
             Task2();
+            Task3();
         }
     }
 }
